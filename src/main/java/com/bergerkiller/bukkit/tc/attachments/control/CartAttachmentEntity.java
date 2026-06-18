@@ -52,7 +52,7 @@ public class CartAttachmentEntity extends CartAttachment {
         @Override
         public MapTexture getIcon(ConfigurationNode config) {
             EntityType type = config.get("entityType", EntityType.MINECART);
-            if (type == EntityType.BOAT) {
+            if (type.name().endsWith("_BOAT") || type.name().endsWith("_RAFT")) {
                 BoatWoodType boatWoodType = config.contains("boatWoodType") ? config.get("boatWoodType", BoatWoodType.OAK) : BoatWoodType.OAK;
                 Material itemMaterial;
                 if (boatWoodType == BoatWoodType.OAK) {
@@ -66,17 +66,17 @@ public class CartAttachmentEntity extends CartAttachment {
                 return TCConfig.resourcePack.getItemTexture(new ItemStack(itemMaterial), 16, 16);
             } else if (type == EntityType.MINECART) {
                 return TCConfig.resourcePack.getItemTexture(new ItemStack(getMaterial("LEGACY_MINECART")), 16, 16);
-            } else if (type == EntityType.MINECART_CHEST) {
+            } else if (type == EntityType.CHEST_MINECART) {
                 return TCConfig.resourcePack.getItemTexture(new ItemStack(getMaterial("LEGACY_STORAGE_MINECART")), 16, 16);
-            } else if (type == EntityType.MINECART_COMMAND) {
+            } else if (type == EntityType.COMMAND_BLOCK_MINECART) {
                 return TCConfig.resourcePack.getItemTexture(new ItemStack(getMaterial("LEGACY_COMMAND_MINECART")), 16, 16);
-            } else if (type == EntityType.MINECART_FURNACE) {
+            } else if (type == EntityType.FURNACE_MINECART) {
                 return TCConfig.resourcePack.getItemTexture(new ItemStack(getMaterial("LEGACY_POWERED_MINECART")), 16, 16);
-            } else if (type == EntityType.MINECART_HOPPER) {
+            } else if (type == EntityType.HOPPER_MINECART) {
                 return TCConfig.resourcePack.getItemTexture(new ItemStack(getMaterial("LEGACY_HOPPER_MINECART")), 16, 16);
-            } else if (type == EntityType.MINECART_MOB_SPAWNER) {
+            } else if (type == EntityType.SPAWNER_MINECART) {
                 return TCConfig.resourcePack.getItemTexture(new ItemStack(getMaterial("LEGACY_MOB_SPAWNER")), 16, 16);
-            } else if (type == EntityType.MINECART_TNT) {
+            } else if (type == EntityType.TNT_MINECART) {
                 return TCConfig.resourcePack.getItemTexture(new ItemStack(getMaterial("LEGACY_EXPLOSIVE_MINECART")), 16, 16);
             } else {
                 return MapTexture.loadPluginResource(TrainCarts.plugin, "com/bergerkiller/bukkit/tc/textures/attachments/mob.png");
@@ -125,13 +125,13 @@ public class CartAttachmentEntity extends CartAttachment {
                 public void onAttached() {
                     super.onAttached();
                     this.setEntityType(attachment.getConfig().get("entityType", EntityType.MINECART));
-                    boatTypeSelector.setVisible(this.getEntityType() == EntityType.BOAT);
+                    boatTypeSelector.setVisible(this.getEntityType().name().endsWith("_BOAT") || this.getEntityType().name().endsWith("_RAFT"));
                 }
 
                 @Override
                 public void onEntityTypeChanged() {
                     attachment.getConfig().set("entityType", this.getEntityType());
-                    boatTypeSelector.setVisible(this.getEntityType() == EntityType.BOAT);
+                    boatTypeSelector.setVisible(this.getEntityType().name().endsWith("_BOAT") || this.getEntityType().name().endsWith("_RAFT"));
                     sendStatusChange(MapEventPropagation.DOWNSTREAM, "changed");
                     attachment.resetIcon();
                 }
@@ -316,7 +316,7 @@ public class CartAttachmentEntity extends CartAttachment {
         }
 
         // Boat wood type
-        if (displayed.getEntityType() == EntityType.BOAT) {
+        if (displayed.getEntityType().name().endsWith("_BOAT") || displayed.getEntityType().name().endsWith("_RAFT")) {
             displayed.getMetaData().set(BoatHandle.DATA_WOOD_TYPE, config.get("boatWoodType", BoatWoodType.OAK));
         }
     }
@@ -445,8 +445,8 @@ public class CartAttachmentEntity extends CartAttachment {
 
         switch (entityType) {
         case PAINTING:
-        case FISHING_HOOK:
-        case LIGHTNING:
+        case FISHING_BOBBER:
+        case LIGHTNING_BOLT:
         case PLAYER:
         case EXPERIENCE_ORB:
         case UNKNOWN:

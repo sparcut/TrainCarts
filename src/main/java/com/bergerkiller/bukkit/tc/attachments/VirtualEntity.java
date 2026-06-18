@@ -816,12 +816,12 @@ public class VirtualEntity extends VirtualSpawnableObject {
     public static boolean isMinecart(EntityType entityType) {
         switch (entityType) {
         case MINECART:
-        case MINECART_CHEST:
-        case MINECART_FURNACE:
-        case MINECART_TNT:
-        case MINECART_COMMAND:
-        case MINECART_MOB_SPAWNER:
-        case MINECART_HOPPER:
+        case CHEST_MINECART:
+        case FURNACE_MINECART:
+        case TNT_MINECART:
+        case COMMAND_BLOCK_MINECART:
+        case SPAWNER_MINECART:
+        case HOPPER_MINECART:
             return true;
         default:
             return false;

@@ -1075,7 +1075,7 @@ public class Util {
     }
 
     public static void spawnBubble(Location loc) {
-        spawnParticle(loc, Particle.WATER_BUBBLE);
+        spawnParticle(loc, Particle.BUBBLE);
     }
 
     /**

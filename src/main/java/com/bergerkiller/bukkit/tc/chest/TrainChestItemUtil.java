@@ -67,7 +67,7 @@ public class TrainChestItemUtil {
         if (CAN_USE_NEW_BKCL_ITEM_APIS) {
             applyNewBKCLChanges(item);
         } else {
-            item.addUnsafeEnchantment(Enchantment.ARROW_DAMAGE, 1);
+            item.addUnsafeEnchantment(Enchantment.POWER, 1);
         }
         updateTitle(item);
         return item.toBukkit();

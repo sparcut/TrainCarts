@@ -143,12 +143,12 @@ public class SpawnableMember implements TrainCarts.Provider {
      */
     public Permission getPermission() {
         switch (this.getEntityType()) {
-        case MINECART_CHEST: return Permission.SPAWNER_STORAGE;
-        case MINECART_FURNACE: return Permission.SPAWNER_POWERED;
-        case MINECART_HOPPER: return Permission.SPAWNER_HOPPER;
-        case MINECART_TNT: return Permission.SPAWNER_TNT;
-        case MINECART_MOB_SPAWNER: return Permission.SPAWNER_SPAWNER;
-        case MINECART_COMMAND: return Permission.SPAWNER_COMMAND;
+        case CHEST_MINECART: return Permission.SPAWNER_STORAGE;
+        case FURNACE_MINECART: return Permission.SPAWNER_POWERED;
+        case HOPPER_MINECART: return Permission.SPAWNER_HOPPER;
+        case TNT_MINECART: return Permission.SPAWNER_TNT;
+        case SPAWNER_MINECART: return Permission.SPAWNER_SPAWNER;
+        case COMMAND_BLOCK_MINECART: return Permission.SPAWNER_COMMAND;
         default: return Permission.SPAWNER_REGULAR;
         }
     }

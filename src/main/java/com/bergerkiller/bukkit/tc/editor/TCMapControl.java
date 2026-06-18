@@ -89,7 +89,7 @@ public class TCMapControl {
             tag.putValue("plugin", "TrainCarts");
             tag.putUUID("editor", UUID.randomUUID());
         });
-        item.addUnsafeEnchantment(Enchantment.DURABILITY, 1);
+        item.addUnsafeEnchantment(Enchantment.UNBREAKING, 1);
         return item.toBukkit();
     }
 }

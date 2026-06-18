@@ -324,7 +324,7 @@ public class MinecartGroupStore extends ArrayList<MinecartMember<?>> {
 
         //Is a powered minecart required?
         if (prop1.isPoweredMinecartRequired() || prop2.isPoweredMinecartRequired()) {
-            if (g1.size(EntityType.MINECART_FURNACE) == 0 && g2.size(EntityType.MINECART_FURNACE) == 0) {
+        if (g1.size(EntityType.FURNACE_MINECART) == 0 && g2.size(EntityType.FURNACE_MINECART) == 0) {
                 return LinkResult.POWERED_CART_REQUIRED;
             }
         }

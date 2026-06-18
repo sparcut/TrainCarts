@@ -799,10 +799,10 @@ public class SpawnableGroup implements TrainCarts.Provider {
      */
     public static enum VanillaCartType {
         RIDEABLE('m', EntityType.MINECART),
-        STORAGE('s', EntityType.MINECART_CHEST),
-        POWERED('p', EntityType.MINECART_FURNACE),
-        HOPPER('h', EntityType.MINECART_HOPPER),
-        TNT('t', EntityType.MINECART_TNT);
+        STORAGE('s', EntityType.CHEST_MINECART),
+        POWERED('p', EntityType.FURNACE_MINECART),
+        HOPPER('h', EntityType.HOPPER_MINECART),
+        TNT('t', EntityType.TNT_MINECART);
 
         private final char code;
         private final EntityType type;

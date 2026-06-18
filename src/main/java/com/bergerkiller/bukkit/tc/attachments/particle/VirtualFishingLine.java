@@ -247,7 +247,7 @@ public class VirtualFishingLine {
         ClientboundAddEntityPacketHandle spawnPacket = ClientboundAddEntityPacketHandle.createNew();
         spawnPacket.setEntityId(this.hookEntityId);
         spawnPacket.setEntityUUID(UUID.randomUUID());
-        spawnPacket.setEntityType(EntityType.FISHING_HOOK);
+        spawnPacket.setEntityType(EntityType.FISHING_BOBBER);
         spawnPacket.setPosX(positionB.getX());
         spawnPacket.setPosY(positionB.getY() - 0.25);
         spawnPacket.setPosZ(positionB.getZ());
