@@ -355,7 +355,7 @@ class SeatedEntityNormal extends SeatedEntity {
     @Override
     public void updateFocus(boolean focused) {
         // Send a metadata packet with the updated entity flags to set glowing appropriately
-        if (this._fakeEntityId != -1 && this.isDisplayed()) {
+        if (this._fakeEntityId != -1 && this.isDisplayed() && this.entity != null) {
             DataWatcher metadata;
             if (isPlayer()) {
                 metadata = EntityUtil.getDataWatcher(this.entity).clone();
